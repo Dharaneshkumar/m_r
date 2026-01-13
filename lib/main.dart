@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'repositories/medicine_repository.dart';
 import 'services/notification_service.dart';
+import 'providers/medicine_provider.dart';
 import 'screens/home_screen.dart';
 
 void main() async {
@@ -15,7 +16,15 @@ void main() async {
   final notificationService = NotificationService();
   await notificationService.initialize();
   
-  runApp(const ProviderScope(child: MyApp()));
+  runApp(
+    ProviderScope(
+      overrides: [
+        medicineRepositoryProvider.overrideWithValue(repository),
+        notificationServiceProvider.overrideWithValue(notificationService),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {

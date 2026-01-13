@@ -13,6 +13,8 @@ class NotificationService {
   Future<void> initialize() async {
     // Initialize timezone
     tz.initializeTimeZones();
+    // Set local timezone (adjust based on your location)
+    tz.setLocalLocation(tz.getLocation('Asia/Kolkata')); // Indian Standard Time
 
     const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
     const iosSettings = DarwinInitializationSettings(

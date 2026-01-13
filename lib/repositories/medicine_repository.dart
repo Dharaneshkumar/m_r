@@ -12,19 +12,24 @@ class MedicineRepository {
   }
 
   Future<void> addMedicine(Medicine medicine) async {
+    print('📦 Repository: Adding medicine ${medicine.name} with ID ${medicine.id}');
     await _box?.put(medicine.id, medicine);
+    print('📦 Repository: Medicine added. Total in box: ${_box?.length}');
   }
 
   Future<void> deleteMedicine(String id) async {
+    print('📦 Repository: Deleting medicine with ID $id');
     await _box?.delete(id);
   }
 
   Future<void> updateMedicine(Medicine medicine) async {
+    print('📦 Repository: Updating medicine ${medicine.name}');
     await _box?.put(medicine.id, medicine);
   }
 
   List<Medicine> getAllMedicines() {
     final medicines = _box?.values.toList() ?? [];
+    print('📦 Repository: Getting all medicines. Count: ${medicines.length}');
     // Sort by time
     medicines.sort((a, b) {
       final aMinutes = a.time.hour * 60 + a.time.minute;

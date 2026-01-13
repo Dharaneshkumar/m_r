@@ -39,17 +39,25 @@ class MedicineNotifier extends StateNotifier<List<Medicine>> {
       time: time,
     );
 
+    print('🔵 Adding medicine: $name at ${time.hour}:${time.minute}');
     await _repository.addMedicine(medicine);
+    print('🟢 Medicine saved to repository');
     
     // Schedule notification
-    await _notificationService.scheduleMedicineReminder(
-      id: int.parse(id.substring(id.length - 9)), // Use last 9 digits for notification ID
-      medicineName: name,
-      dose: dose,
-      scheduledTime: time,
-    );
+    try {
+      await _notificationService.scheduleMedicineReminder(
+        id: int.parse(id.substring(id.length - 9)), // Use last 9 digits for notification ID
+        medicineName: name,
+        dose: dose,
+        scheduledTime: time,
+      );
+      print('🟢 Notification scheduled successfully');
+    } catch (e) {
+      print('🔴 Error scheduling notification: $e');
+    }
 
     _loadMedicines();
+    print('🟢 Medicines reloaded. Total count: ${state.length}');
   }
 
   Future<void> deleteMedicine(Medicine medicine) async {
